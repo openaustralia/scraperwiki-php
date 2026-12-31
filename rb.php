@@ -155,7 +155,6 @@ class RedBean_Driver_PDO implements RedBean_Driver {
 		if ($dsn instanceof PDO) {
 			$this->pdo = $dsn;
 			$this->isConnected = true;
-			$this->pdo->setAttribute(1002, 'SET NAMES utf8');
 			$this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 			$this->pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 			// make sure that the dsn at least contains the type
@@ -183,8 +182,7 @@ class RedBean_Driver_PDO implements RedBean_Driver {
 					  $this->dsn,
 					  $user,
 					  $pass,
-					  array(1002 => 'SET NAMES utf8',
-								 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+					  array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
 								 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
 					  )
 			);
